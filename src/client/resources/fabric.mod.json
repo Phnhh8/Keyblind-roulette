@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "keybind-roulette",
+  "version": "${version}",
+  "name": "Keybind Roulette",
+  "description": "Cu 15 giay se xoa ngau nhien 1 phim tat cua ban!",
+  "authors": [
+    "Ban"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.keybindroulette.KeybindRouletteMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
