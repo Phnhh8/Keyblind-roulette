@@ -65,21 +65,17 @@ public class KeybindRouletteMod implements ClientModInitializer {
                     .append(oldKeyButton.copy().withStyle(ChatFormatting.AQUA))
                     .append(Component.literal(")").withStyle(ChatFormatting.GRAY));
 
-            // 1. Gửi thông báo vào khung chat
-            client.gui.getChat().addMessage(
+            // Gửi thông báo vào khung chat
+            client.player.sendSystemMessage(
                 Component.literal("[Keybind Roulette] ").withStyle(ChatFormatting.DARK_RED).append(alertMessage)
             );
 
-            // 2. Hiện thông báo nổi ngay trên thanh hotbar (Action Bar)
-            client.gui.setOverlayMessage(alertMessage, false);
-
-            // 3. Phát âm thanh cảnh báo
+            // Phát âm thanh cảnh báo
             client.player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0f, 0.5f);
         } else {
             // Thông báo khi toàn bộ phím tắt đã bị xóa sạch
-            client.gui.setOverlayMessage(
-                Component.literal("[Keybind Roulette] Toàn bộ phím tắt của bạn đã bị xóa sạch!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD),
-                false
+            client.player.sendSystemMessage(
+                Component.literal("[Keybind Roulette] Toàn bộ phím tắt của bạn đã bị xóa sạch!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)
             );
         }
     }
